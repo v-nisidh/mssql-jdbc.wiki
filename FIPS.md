@@ -1,7 +1,7 @@
 MSSQL supports "FIPS 140 Compliant Mode". For Oracle / Sun JVM one can look in [FIPS 140 Compliant Mode for SunJSSE](https://docs.oracle.com/javase/7/docs/technotes/guides/security/jsse/FIPS.html) section provided by Oracle to configure FIPS enabled JVM. 
 
 **Prerequisite**:
-* FIPS configured JVM.
+* FIPS configured JVM
 * Appropriate SSL Certificate.
 * Appropriate policy files. 
 
@@ -23,4 +23,8 @@ public boolean isFIPS() throws Exception {
 ````
 
 ## Appropriate SSL Certificate:
-In order to connect MSSQL Server in FIPS mode you need to install valid SSL Certificate. 
+In order to connect MSSQL Server in FIPS mode you need to install valid SSL Certificate. One should install it or import in Java Key Store. If you did not import / install your certificate then you can not connect to SQL Server as connection can not be made.
+
+### Importing SSL Certificate in Java KeyStore:
+ 
+
