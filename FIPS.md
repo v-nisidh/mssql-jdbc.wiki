@@ -1,9 +1,10 @@
-MSSQL supports "FIPS 140 Compliant Mode". For Oracle / Sun JVM one can look in [FIPS 140 Compliant Mode for SunJSSE](https://docs.oracle.com/javase/7/docs/technotes/guides/security/jsse/FIPS.html) section provided by Oracle to configure FIPS enabled JVM. 
+MSSQL JDBC Driver supports "FIPS 140 Compliant Mode". For Oracle / Sun JVM one can look in [FIPS 140 Compliant Mode for SunJSSE](https://docs.oracle.com/javase/7/docs/technotes/guides/security/jsse/FIPS.html) section provided by Oracle to configure FIPS enabled JVM. 
 
 **Prerequisite**:
 * FIPS configured JVM
 * Appropriate SSL Certificate.
 * Appropriate policy files. 
+* Appropriate Configuration Parameters. 
 
 
 ## FIPS Configured JVM:
@@ -52,4 +53,27 @@ Here TRUST_STORE_PASSWORD is your password for Java KeyStore.
 For BCFIPS one can import certificate save in PKCS12 format on same directory by _MyTrustStore_PKCS12_ name by calling above function.
 
 ` saveGenericKeyStore(BCFIPS, PKCS12, "SQLAzure SSL Certificate Name", "SQLAzure.cer"); `
+
+## Appropriate policy files: 
+For some FIPS Provider we need unrestricted Policy jars. In such case for Sun / Oracle one can download Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy Files from download section. 
+
+## Appropriate Configuration Parameters: 
+We need to pass following connection properties in order to run MSSQL JDBC Driver in FIPS Compliant mode. 
+
+**New Properties**: 
+
+|Property|Type|Default|Description|
+|---|---|---|---|
+|trustStoreType|String|JKS|For FIPS mode set trust store type either PKCS12 or type defined by FIPS provider |
+|fipsProvider|String|null|FIPS provider configured in JVM. eg. BCFIPS or SunPKCS11-NSS |
+
+
+**Old Properties**: 
+
+|Property|Type|Default|Description|
+|---|---|---|---|
+|encrypt|boolean ["true'/"false"]|"false"|For FIPS enabled JVM encrypt property should be **true**|
+|TrustServerCertificate|boolean ["true'/"false"]|"false"|For FIPS we need to validate certificate chain, so we should use **"false"** value for this property. |
+|trustStore|String|null|Your Java Keystore file path where you imported your certificate. If you install certificate on your system then no need to pass anything. It will pickup from your cacerts or jssecacerts files.|
+|trustStorePassword|String|null|The password used to check the integrity of the trustStore data.|
 
