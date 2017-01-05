@@ -28,7 +28,7 @@ In order to connect MSSQL Server in FIPS mode you need valid SSL Certificate. On
 
 ### Importing SSL Certificate in Java KeyStore:
 For FIPS most of time you need to import certificate (.cert) to either PKCS or provider specific format. 
-By using following snippet one can import certificate and store in Java KeyStore.
+By using following snippet one can import certificate and store it in working directory with appropriate KeyStore format.
 
 ````
 	public void saveGenericKeyStore(String provider, String trustStoreType, String certName, String certPath) throws KeyStoreException, CertificateException, NoSuchAlgorithmException, NoSuchProviderException, IOException {
@@ -50,7 +50,7 @@ By using following snippet one can import certificate and store in Java KeyStore
 ````
 Here TRUST_STORE_PASSWORD is your password for Java KeyStore. 
 
-For BCFIPS one can import certificate save in PKCS12 format on same directory by _MyTrustStore_PKCS12_ name by calling above function.
+In following example, we are importing Azure SSL Certificate in PKCS12 format with BouncyCastle Provider. Certificate will be imported in working directory having name _MyTrustStore_PKCS12_ by calling following snippet.
 
 ` saveGenericKeyStore(BCFIPS, PKCS12, "SQLAzure SSL Certificate Name", "SQLAzure.cer"); `
 
