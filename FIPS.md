@@ -24,7 +24,7 @@ public boolean isFIPS() throws Exception {
 ````
 
 ## Appropriate SSL Certificate:
-In order to connect MSSQL Server in FIPS mode you need to install valid SSL Certificate. One should install it or import in Java Key Store. If you did not import / install your certificate then you can not connect to SQL Server as connection can not be made.
+In order to connect MSSQL Server in FIPS mode you need valid SSL Certificate. One should install or import it in Java Key Store on client machine (JVM) where FIPS is enabled. If you did not import / install appropriate certificate then you can not connect to SQL Server as Secure connection can not be made.
 
 ### Importing SSL Certificate in Java KeyStore:
 For FIPS most of time you need to import certificate (.cert) to either PKCS or provider specific format. 
