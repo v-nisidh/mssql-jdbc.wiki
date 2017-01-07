@@ -1,6 +1,6 @@
-MSSQL JDBC Driver supports "FIPS 140 Compliant Mode". For Oracle / Sun JVM one can look in [FIPS 140 Compliant Mode for SunJSSE](https://docs.oracle.com/javase/7/docs/technotes/guides/security/jsse/FIPS.html) section provided by Oracle to configure FIPS enabled JVM. 
+The Microsoft JDBC Driver for SQL Server supports "FIPS 140 Compliant Mode". For Oracle / Sun JVM, please refer to the [FIPS 140 Compliant Mode for SunJSSE](https://docs.oracle.com/javase/7/docs/technotes/guides/security/jsse/FIPS.html) section provided by Oracle to configure FIPS enabled JVM. 
 
-**Prerequisite**:
+**Prerequisites**:
 * FIPS configured JVM
 * Appropriate SSL Certificate.
 * Appropriate policy files. 
@@ -9,12 +9,12 @@ MSSQL JDBC Driver supports "FIPS 140 Compliant Mode". For Oracle / Sun JVM one c
 
 ## FIPS Configured JVM:
 
-One can see [Validated FIPS 140-1 and FIPS 140-2 Cryptographic Modules](http://csrc.nist.gov/groups/STM/cmvp/documents/140-1/1401val2016.htm) page to see approved modules for FIPS Configuration. 
+To see the approved modules for FIPS Configuration, please refer to the [Validated FIPS 140-1 and FIPS 140-2 Cryptographic Modules](http://csrc.nist.gov/groups/STM/cmvp/documents/140-1/1401val2016.htm). 
 
-Vendor may have some additional steps to configure JVM with FIPS.
+Vendors may have some additional steps to configure JVM with FIPS.
 
 ### Ensure your JVM is in FIPS Mode:
-In order to ensure your JVM is FIPS enabled you can execute following function. 
+In order to ensure your JVM is FIPS enabled, execute the following: 
 
 ````
 public boolean isFIPS() throws Exception {
@@ -24,11 +24,11 @@ public boolean isFIPS() throws Exception {
 ````
 
 ## Appropriate SSL Certificate:
-In order to connect MSSQL Server in FIPS mode you need valid SSL Certificate. One should install or import it in Java Key Store on client machine (JVM) where FIPS is enabled. If you did not import / install appropriate certificate then you can not connect to SQL Server as Secure connection can not be made.
+In order to connect SQL Server in FIPS mode, a valid SSL Certificate is required. Install or import it in the Java Key Store on the client machine (JVM) where FIPS is enabled. If you did not import / install the appropriate certificate, you will not be able to connect to SQL Server as a secure connection can not be made.
 
 ### Importing SSL Certificate in Java KeyStore:
-For FIPS most of time you need to import certificate (.cert) to either PKCS or provider specific format. 
-By using following snippet one can import certificate and store it in working directory with appropriate KeyStore format.
+For FIPS, you will most likely need to import the certificate (.cert) to either PKCS or in a provider specific format. 
+Use the below to import the SSL certificate and store it in a working directory with the appropriate KeyStore format. _TRUST_STORE_PASSWORD_ is your password for Java KeyStore. 
 
 ````
 	public void saveGenericKeyStore(String provider, String trustStoreType, String certName, String certPath) throws KeyStoreException, CertificateException, NoSuchAlgorithmException, NoSuchProviderException, IOException {
@@ -48,17 +48,17 @@ By using following snippet one can import certificate and store it in working di
 	}
 
 ````
-Here TRUST_STORE_PASSWORD is your password for Java KeyStore. 
 
-In following example, we are importing Azure SSL Certificate in PKCS12 format with BouncyCastle Provider. Certificate will be imported in working directory having name _MyTrustStore_PKCS12_ by calling following snippet.
+
+In the following example, we will import an Azure SSL Certificate in PKCS12 format with BouncyCastle Provider. The certificate will be imported in the working directory named _MyTrustStore_PKCS12_ by using the following:
 
 ` saveGenericKeyStore(BCFIPS, PKCS12, "SQLAzure SSL Certificate Name", "SQLAzure.cer"); `
 
 ## Appropriate policy files: 
-For some FIPS Provider we need unrestricted Policy jars. In such case for Sun / Oracle one can download Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy Files from download section. 
+For some FIPS Providers, unrestricted Policy jars are needed. In such cases, for Sun / Oracle, download the Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy Files for [JRE 8](http://www.oracle.com/technetwork/java/javase/downloads/jce8-download-2133166.html) or [JRE 7](http://www.oracle.com/technetwork/java/javase/downloads/jce-7-download-432124.html). 
 
 ## Appropriate Configuration Parameters: 
-We need to pass following connection properties in order to run MSSQL JDBC Driver in FIPS Compliant mode. 
+To set run the JDBC Driver in FIPS compliant mode, configure the connection properties as shown in the table below. 
 
 **New Properties**: 
 
