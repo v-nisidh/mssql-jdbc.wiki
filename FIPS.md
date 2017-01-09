@@ -60,20 +60,14 @@ For some FIPS Providers, unrestricted Policy jars are needed. In such cases, for
 ## Appropriate Configuration Parameters: 
 To set run the JDBC Driver in FIPS compliant mode, configure the connection properties as shown in the table below. 
 
-**New Properties**: 
+**Properties**: 
 
-|Property|Type|Default|Description|
-|---|---|---|---|
-|trustStoreType|String|JKS|For FIPS mode set trust store type either PKCS12 or type defined by FIPS provider |
-|fipsProvider|String|null|FIPS provider configured in JVM. eg. BCFIPS or SunPKCS11-NSS |
-
-
-**Old Properties**: 
-
-|Property|Type|Default|Description|
-|---|---|---|---|
-|encrypt|boolean ["true'/"false"]|"false"|For FIPS enabled JVM encrypt property should be **true**|
-|TrustServerCertificate|boolean ["true'/"false"]|"false"|For FIPS we need to validate certificate chain, so we should use **"false"** value for this property. |
-|trustStore|String|null|Your Java Keystore file path where you imported your certificate. If you install certificate on your system then no need to pass anything. It will pickup from your cacerts or jssecacerts files.|
-|trustStorePassword|String|null|The password used to check the integrity of the trustStore data.|
+|Property|Type|Default|Description|Notes|
+|---|---|---|---|---|
+|encrypt|boolean ["true'/"false"]|"false"|For FIPS enabled JVM encrypt property should be **true**||
+|TrustServerCertificate|boolean ["true'/"false"]|"false"|For FIPS we need to validate certificate chain, so we should use **"false"** value for this property. ||
+|trustStore|String|null|Your Java Keystore file path where you imported your certificate. If you install certificate on your system then no need to pass anything. It will pickup from your cacerts or jssecacerts files.||
+|trustStorePassword|String|null|The password used to check the integrity of the trustStore data.||
+|fipsProvider|String|null|FIPS provider configured in JVM. eg. BCFIPS or SunPKCS11-NSS |Added in 6.1.2|
+|trustStoreType|String|JKS|For FIPS mode set trust store type either PKCS12 or type defined by FIPS provider |Added in 6.1.2||
 
