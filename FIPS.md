@@ -68,7 +68,7 @@ In order to run the JDBC Driver in FIPS compliant mode, configure connection pro
 |TrustServerCertificate|boolean ["true'/"false"]|"false"|For FIPS we need to validate certificate chain, so we should use **"false"** value for this property. ||
 |trustStore|String|null|Your Java Keystore file path where you imported your certificate. If you install certificate on your system then no need to pass anything. It will pickup from your cacerts or jssecacerts files.||
 |trustStorePassword|String|null|The password used to check the integrity of the trustStore data.||
-|fips|boolean["true / false"]|"false"|For fips enabled JVM this property should be **true**|Added in 6.1.4||
+|fips|boolean ["true / false"]|"false"|For fips enabled JVM this property should be **true**|Added in 6.1.4||
 |fipsProvider|String|null|FIPS provider configured in JVM. eg. BCFIPS or SunPKCS11-NSS |Added in 6.1.2|
 |trustStoreType|String|JKS|For FIPS mode set trust store type either PKCS12 or type defined by FIPS provider |Added in 6.1.2||
 
