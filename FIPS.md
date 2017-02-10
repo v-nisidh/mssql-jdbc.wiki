@@ -58,7 +58,7 @@ In the following example, we will import an Azure SSL Certificate in PKCS12 form
 For some FIPS Providers, unrestricted Policy jars are needed. In such cases, for Sun / Oracle, download the Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy Files for [JRE 8](http://www.oracle.com/technetwork/java/javase/downloads/jce8-download-2133166.html) or [JRE 7](http://www.oracle.com/technetwork/java/javase/downloads/jce-7-download-432124.html). 
 
 ## Appropriate Configuration Parameters: 
-To set run the JDBC Driver in FIPS compliant mode, configure the connection properties as shown in the table below. 
+In order to run the JDBC Driver in FIPS compliant mode, configure connection properties as shown in following table. 
 
 **Properties**: 
 
